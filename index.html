@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahi ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff4e50,#fc913a,#f9d423,#ff69b4);
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    color:white;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 30px rgba(255,255,255,0.4);
+}
+
+h1{
+    font-size:60px;
+    animation:glow 2s infinite alternate;
+}
+
+h2{
+    margin-top:10px;
+    font-size:35px;
+}
+
+p{
+    margin-top:20px;
+    font-size:22px;
+    line-height:1.7;
+}
+
+.btn{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:20px;
+    cursor:pointer;
+    background:white;
+    color:#ff1493;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:25px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px white;
+    }
+    to{
+        text-shadow:0 0 30px #fff,0 0 50px pink;
+    }
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>❤️ MAHI ❤️</h1>
+    <h2>🌹 My Love 🌹</h2>
+
+    <p>
+        💖 Dear Mahi 💖 <br><br>
+        You are the most beautiful part of my life. 🌍❤️<br>
+        Your smile makes my day brighter ☀️😊<br>
+        Your love makes my life complete 💕🥰<br><br>
+        🌹 I Love You Forever Mahi 🌹
+    </p>
+
+    <button class="btn" onclick="loveMsg()">
+        💌 Click Me 💌
+    </button>
+</div>
+
+<script>
+function loveMsg(){
+    alert("❤️ Mahi, You Are My World! ❤️🥰");
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = ["❤️","💖","💕","💘","💝"][Math.floor(Math.random()*5)];
+    
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20 + Math.random()*30) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
